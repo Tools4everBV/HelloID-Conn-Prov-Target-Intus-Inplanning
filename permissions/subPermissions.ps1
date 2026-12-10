@@ -184,7 +184,8 @@ try {
         $correlatedAccount = Invoke-RestMethod @splatGetUserParams
     }
     catch {
-        if ( -not ($_.ErrorDetails.Message -match '211 - .*does not exist')) {
+        # Intus returns [400 BadRequest] with error code 211 in error_description when the user does not exist
+        if (-not ($_.ErrorDetails.Message -match '"error_description"\s*:\s*"211\b')) {
             throw
         }
     }
